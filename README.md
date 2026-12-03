@@ -61,7 +61,7 @@
 ### 安裝步驟
 
 ```bash
-git clone TODO: repo URL
+git clone https://github.com/canf1ver12/crayon-pantry.git
 cd crayon-pantry
 bash scripts/install_fonts.sh
 ```
