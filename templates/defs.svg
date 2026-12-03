@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+<!-- 固定濾鏡模板：參數不可以修改，需要不同的形狀變化時只能改 seed -->
+<defs>
+  <!-- 紙紋：紙張纖維、明顯的細顆粒、深色雜點、淺色斑點、淡淡的泛黃斑 -->
+  <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="3" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.54  0 0 0 0 0.52  0 0 0 0.4 -0.12" result="tooth"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.015 0.35" numOctaves="2" seed="21" result="f"/>
+    <feColorMatrix in="f" type="matrix" values="0 0 0 0 0.6  0 0 0 0 0.59  0 0 0 0 0.56  0.7 0 0 0 -0.4" result="fiber"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="8" result="s"/>
+    <feColorMatrix in="s" type="matrix" values="0 0 0 0 0.33  0 0 0 0 0.32  0 0 0 0 0.30  12 0 0 0 -9.0" result="specks"/>
+    <feColorMatrix in="s" type="matrix" values="0 0 0 0 0.98  0 0 0 0 0.98  0 0 0 0 0.97  -12 0 0 0 3.6" result="whites"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="3" seed="12" result="blot"/>
+    <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0.88  0 0 0 0 0.87  0 0 0 0 0.84  0.4 0 0 0 -0.16" result="age"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="age"/><feMergeNode in="fiber"/><feMergeNode in="tooth"/><feMergeNode in="whites"/><feMergeNode in="specks"/></feMerge>
+  </filter>
+
+  <!-- 蠟筆色塊：內部塗滿、邊緣粗糙有顆粒、零星紙紋白點、輕微深淺不均 -->
+  <filter id="crayon" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.7 0.25" numOctaves="3" seed="2" result="grain"/>
+    <feGaussianBlur in="shape" stdDeviation="5" result="soft"/>
+    <feColorMatrix in="soft" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="softA"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.8 0 0 0 0" result="grainA"/>
+    <feComposite in="softA" in2="grainA" operator="arithmetic" k2="1" k3="1" k4="-0.4" result="edgeMix"/>
+    <feColorMatrix in="edgeMix" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 8 -4" result="edgeMask"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -12 0 0 0 10.2" result="fleckMask"/>
+    <feComposite in="shape" in2="edgeMask" operator="in" result="b1"/>
+    <feComposite in="b1" in2="fleckMask" operator="in" result="body"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="3" seed="9" result="mott"/>
+    <feColorMatrix in="mott" type="matrix" values="0 0 0 0 0.92  0 0 0 0 0.92  0 0 0 0 0.91  0.7 0 0 0 -0.38" result="light"/>
+    <feComposite in="light" in2="body" operator="in" result="light2"/>
+    <feMerge><feMergeNode in="body"/><feMergeNode in="light2"/></feMerge>
+  </filter>
+
+  <!-- 標題顆粒：字的邊緣微微毛糙，字裡有細小的紙紋白點 -->
+  <filter id="grainText" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="5" result="g"/>
+    <feDisplacementMap in="SourceGraphic" in2="g" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="r"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="13" result="t"/>
+    <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 0 0 6.4" result="m"/>
+    <feComposite in="r" in2="m" operator="in" result="body"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.02 0.08" numOctaves="2" seed="9" result="mott"/>
+    <feColorMatrix in="mott" type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0.8 0 0 0 -0.38" result="light"/>
+    <feComposite in="light" in2="body" operator="in" result="light2"/>
+    <feMerge><feMergeNode in="body"/><feMergeNode in="light2"/></feMerge>
+  </filter>
+
+  <!-- 抖線：彩色細線、輪廓物件、星星外框 -->
+  <filter id="wobble" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+
+  <!-- 網點：顏色依配色替換，可另建藍色、綠色、黑色版本 -->
+  <pattern id="dotsRed" width="9" height="9" patternUnits="userSpaceOnUse">
+    <circle cx="4.5" cy="4.5" r="1.4" fill="#B23A2A"/>
+  </pattern>
+  <radialGradient id="fade">
+    <stop offset="0.55" stop-color="#fff"/>
+    <stop offset="1" stop-color="#000"/>
+  </radialGradient>
+</defs>
+</svg>

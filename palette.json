@@ -1,0 +1,25 @@
+{
+  "paper": "#F8F7F3",
+  "ink": "#1E1E1E",
+  "colors": [
+    { "name": "tomato", "label": "番茄磚紅", "base": "#B23A2A", "dark": "#8E2A1E" },
+    { "name": "strawberry-milk", "label": "草莓牛奶粉", "base": "#D4878F", "dark": "#B56A73" },
+    { "name": "lavender-cobalt", "label": "薰衣草鈷藍", "base": "#6B78B8", "dark": "#535F9A" },
+    { "name": "butter-mustard", "label": "奶油芥末黃", "base": "#E3C46E", "dark": "#C7A64F" },
+    { "name": "warm-orange", "label": "暖橘", "base": "#D9954A", "dark": "#B87835" },
+    { "name": "olive-green", "label": "橄欖草綠", "base": "#7B9450", "dark": "#61773C" }
+  ],
+  "combos": [
+    ["tomato", "lavender-cobalt"],
+    ["strawberry-milk", "olive-green"],
+    ["lavender-cobalt", "butter-mustard"],
+    ["butter-mustard", "tomato"],
+    ["olive-green", "strawberry-milk"]
+  ],
+  "canvas": {
+    "poster": [800, 1000],
+    "illustration": [800, 800],
+    "card": [600, 900],
+    "sticker-sheet": [800, 1000]
+  }
+}

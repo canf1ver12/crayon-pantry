@@ -1,0 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Yellowtail&family=Gochi+Hand&family=Special+Elite&family=Homemade+Apple&family=Playfair+Display:ital@0;1&family=Noto+Serif+TC&display=swap');
+.title  { font-family: 'Yellowtail', 'Brush Script MT', cursive; }
+.label  { font-family: 'Gochi Hand', 'Comic Sans MS', cursive; }
+.type   { font-family: 'Special Elite', 'Courier New', monospace; }
+.script { font-family: 'Homemade Apple', cursive; }
+.ticket { font-family: 'Playfair Display', Georgia, serif; }
+.zh     { font-family: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif; }
