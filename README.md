@@ -36,6 +36,14 @@
       明信片背面
     </td>
   </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="examples/German_card/German_card_01_Tomate.png" alt="德文單字卡 die Tomate" width="32%">
+      <img src="examples/German_card/German_card_02_Zitrone.png" alt="德文單字卡 die Zitrone" width="32%">
+      <img src="examples/German_card/German_card_03_Topf.png" alt="德文單字卡 der Topf" width="32%"><br>
+      學習圖卡：德文單字卡（Tomate、Zitrone、Topf）
+    </td>
+  </tr>
 </table>
 
 更多說明請看 [examples/README.md](examples/README.md)
