@@ -48,7 +48,7 @@
 
 更多說明請看 [examples/README.md](examples/README.md)
 
-## 技術棧 (Tech Stack)
+## 使用技術 (Tech Stack)
 
 - SVG 濾鏡（feTurbulence、feDisplacementMap、feComposite）
 - Python 3.11（只需使用標準函式庫）
